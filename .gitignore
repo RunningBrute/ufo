@@ -1,0 +1,5 @@
+build/
+*.EFI
+*.so
+*.img
+OVMF_VARS.fd
