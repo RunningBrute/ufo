@@ -4,7 +4,6 @@
 // efi_main - just a main like in c++
 // EFI_SYSTEM_TABLE - firmware services/interface
 // Print - UEFI console output and L"..." is UTF-16 string
-
 EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
 {
     InitializeLib(ImageHandle, SystemTable);
@@ -17,17 +16,16 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)
     EFI_INPUT_KEY key;
     UINTN index;
 
-    uefi_call_wrapper(
-        SystemTable->BootServices->WaitForEvent,
-        3,
-        1,
+    const UINTN waitForSingleEvent = 1;
+    EFI_BOOT_SERVICES* bootServices = SystemTable->BootServices;
+    bootServices->WaitForEvent(
+        waitForSingleEvent,
         &SystemTable->ConIn->WaitForKey,
         &index
     );
 
-    uefi_call_wrapper(
-        SystemTable->ConIn->ReadKeyStroke,
-        2,
+    EFI_SIMPLE_TEXT_IN_PROTOCOL* connIn = SystemTable->ConIn;
+    connIn->ReadKeyStroke(
         SystemTable->ConIn,
         &key
     );
