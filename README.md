@@ -4,9 +4,9 @@ Minimal UEFI playground built with GNU-EFI, QEMU and OVMF.
 
 ## Installation of needed softwere:
 
-*QEMU - pc emulator
-*OVMF - uefi firmware
-*mtools + dosfstools - for creating EFI disk image
+* QEMU - pc emulator
+* OVMF - uefi firmware
+* mtools + dosfstools - for creating EFI disk image
 
 ```Bash
 sudo apt install -y \
